@@ -31,14 +31,13 @@ import { BackupProgressOverlay } from '../components/BackupProgressOverlay';
 import { RestoreProgressOverlay } from '../components/RestoreProgressOverlay';
 import { useThemeColors, colors, type ColorTokens, typography, spacing, layout } from '@shared/theme';
 import { alert } from '@store/alertStore';
-import { SUPPORTED_LANGUAGES } from '@shared/i18n';
+import { SUPPORTED_LANGUAGES, useTranslation } from '@shared/i18n';
 import { IconButton } from '@shared/components/Icon';
 import { SettingsSection } from '../components/SettingsSection';
 import { SettingsRow } from '../components/SettingsRow';
 import { enableStealth, disableStealth } from '@services/security/stealth';
 import { setAppIcon as nativeSetAppIcon, type AppIconAlias } from '@services/appicon';
 import { showRewardedAd, grantAdFreeMode } from '@services/ads';
-import { useTranslation } from '@shared/i18n';
 
 /** Format bytes to human-readable string */
 function formatBytes(bytes: number): string {
@@ -186,7 +185,7 @@ export function SettingsScreen(): React.JSX.Element {
       return { backupStatusLabel: t('settings.backup_new_items', { count: diff }), backupStatusColor: themeColors.warning };
     }
     return { backupStatusLabel: t('settings.backup_up_to_date'), backupStatusColor: themeColors.success };
-  }, [lastBackupAt, currentItemCount, lastBackupItemCount, themeColors]);
+  }, [lastBackupAt, currentItemCount, lastBackupItemCount, themeColors, t]);
 
   // Biometric availability (BIO-002)
   const [biometricStatus, setBiometricStatus] = useState<BiometricStatus>('unknown');
@@ -220,7 +219,7 @@ export function SettingsScreen(): React.JSX.Element {
     } else {
       setBiometricEnabled(false);
     }
-  }, [onActivity, biometricStatus, setBiometricEnabled]);
+  }, [onActivity, biometricStatus, setBiometricEnabled, t]);
 
   const handleBack = useCallback(() => {
     onActivity();
@@ -310,7 +309,7 @@ export function SettingsScreen(): React.JSX.Element {
     } catch {
       // Share cancelled or failed — silent
     }
-  }, [onActivity]);
+  }, [onActivity, t]);
 
   // Rewarded ad: watch video for 24hr ad-free
   const adFreeUntil = useSettingsStore(s => s.adFreeUntil);
@@ -355,7 +354,7 @@ export function SettingsScreen(): React.JSX.Element {
         },
       ],
     );
-  }, [onActivity, isWatchingAd]);
+  }, [onActivity, isWatchingAd, t]);
 
   const handleTogglePanicButton = useCallback((value: boolean) => {
     onActivity();
@@ -417,7 +416,7 @@ export function SettingsScreen(): React.JSX.Element {
         },
       ],
     );
-  }, [onActivity, setIntruderDetectionEnabled]);
+  }, [onActivity, setIntruderDetectionEnabled, t]);
 
   const handleToggleIntruderLocation = useCallback(async (value: boolean) => {
     onActivity();
@@ -457,7 +456,7 @@ export function SettingsScreen(): React.JSX.Element {
         },
       ],
     );
-  }, [onActivity, setIntruderLocationEnabled]);
+  }, [onActivity, setIntruderLocationEnabled, t]);
 
   const handleToggleStealth = useCallback(async (value: boolean) => {
     onActivity();
@@ -493,7 +492,7 @@ export function SettingsScreen(): React.JSX.Element {
         alert(t('settings.unhide_error'), result.error ?? t('common.error_generic'));
       }
     }
-  }, [onActivity, setStealthModeEnabled]);
+  }, [onActivity, setStealthModeEnabled, t]);
 
   const handleChangeAppIcon = useCallback(async (alias: AppIconAlias) => {
     onActivity();
@@ -508,7 +507,7 @@ export function SettingsScreen(): React.JSX.Element {
     } else {
       alert(t('settings.app_icon_change_error'), result.error ?? t('common.error_generic'));
     }
-  }, [onActivity, appIcon, setAppIcon]);
+  }, [onActivity, appIcon, setAppIcon, t]);
 
   const handleIntruderLogs = useCallback(() => {
     onActivity();
@@ -562,7 +561,7 @@ export function SettingsScreen(): React.JSX.Element {
     } finally {
       setIsConnecting(false);
     }
-  }, [isConnecting, onActivity, setGoogleDriveConnection]);
+  }, [isConnecting, onActivity, setGoogleDriveConnection, t]);
 
   const handleGoogleDriveDisconnect = useCallback(() => {
     onActivity();
@@ -582,7 +581,7 @@ export function SettingsScreen(): React.JSX.Element {
         },
       ],
     );
-  }, [onActivity, setGoogleDriveConnection]);
+  }, [onActivity, setGoogleDriveConnection, t]);
 
   const handleBackupNow = useCallback(async () => {
     if (isBackingUp) return;
@@ -665,7 +664,7 @@ export function SettingsScreen(): React.JSX.Element {
         },
       ],
     );
-  }, [isRestoring, onActivity]);
+  }, [isRestoring, onActivity, t]);
 
   const handleToggleAutoBackup = useCallback((value: boolean) => {
     onActivity();
@@ -681,7 +680,7 @@ export function SettingsScreen(): React.JSX.Element {
       return;
     }
     setAutoBackupEnabled(value);
-  }, [onActivity, premiumStatus, navigation, setAutoBackupEnabled]);
+  }, [onActivity, premiumStatus, navigation, setAutoBackupEnabled, t]);
 
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
@@ -754,7 +753,6 @@ export function SettingsScreen(): React.JSX.Element {
             )}
             <SettingsRow type="navigation" icon="lock" title={t('settings.app_lock')} subtitle={t('settings.app_lock_desc')} onPress={() => navigation.navigate('AppLock')} />
             <SettingsRow type="navigation" icon="lock" title={t('settings.notification_privacy')} subtitle={t('settings.notification_privacy_desc')} onPress={() => navigation.navigate('NotificationPrivacy')} />
-            <SettingsRow type="navigation" icon="shield" title={t('settings.uninstall_protection')} subtitle={t('settings.uninstall_protection_desc')} onPress={() => navigation.navigate('UninstallProtection')} />
             <SettingsRow type="navigation" icon="key" title={t('settings.decoy_vault')} subtitle={t('settings.decoy_vault_desc')} onPress={handleDecoySetup} value={decoyVaultConfigured ? t('settings.decoy_configured') : t('settings.not_set')} />
             <SettingsRow type="toggle" icon="scan" title={t('settings.hide_app_icon')} subtitle={stealthModeEnabled ? t('settings.hide_app_icon_active_desc') : t('settings.hide_app_icon_desc')} value={stealthModeEnabled} onValueChange={handleToggleStealth} showDivider={false} />
           </SettingsSection>

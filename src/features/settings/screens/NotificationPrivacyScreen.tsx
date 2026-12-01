@@ -103,7 +103,7 @@ export function NotificationPrivacyScreen(): React.JSX.Element {
       setHideContentEnabled(hideContentVal as boolean);
       setHideSenderEnabled(hideSenderVal as boolean);
       setBlockEntirelyEnabled(blockEntirelyVal as boolean);
-    } catch (e) {
+    } catch {
       alert(t('common.error'), t('notification_privacy.load_error'));
     } finally {
       setIsLoading(false);
@@ -141,7 +141,7 @@ export function NotificationPrivacyScreen(): React.JSX.Element {
 
     await setEnabled(value);
     setFeatureEnabled(value);
-  }, [onActivity, serviceEnabled]);
+  }, [onActivity, serviceEnabled, t]);
 
   const handleToggleProtection = useCallback(async (packageName: string, protect: boolean) => {
     onActivity();

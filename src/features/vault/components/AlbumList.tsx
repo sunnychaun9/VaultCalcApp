@@ -33,7 +33,6 @@ export function AlbumList({
   onAlbumLongPress,
 }: AlbumListProps): React.JSX.Element {
   const showSkeleton = useDelayedLoading(isLoading && albumsData.length === 0);
-  if (showSkeleton) return <ListSkeleton count={4} />;
 
   const renderItem = useCallback(({ item, index }: { item: Album; index: number }) => (
     <AlbumListItem
@@ -47,6 +46,9 @@ export function AlbumList({
   ), [mediaCounts, coverMediaMap, onAlbumPress, onAlbumLongPress]);
 
   const keyExtractor = useCallback((item: Album) => item.id, []);
+
+  // Early return must come AFTER all hooks (react-hooks/rules-of-hooks).
+  if (showSkeleton) return <ListSkeleton count={4} />;
 
   return (
     <View style={styles.container}>

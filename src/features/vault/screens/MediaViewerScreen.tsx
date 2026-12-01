@@ -54,6 +54,7 @@ import {
   setRepeat,
   getVideoDetails,
   type VideoDetails,
+  type VideoPlayerRef,
 } from '@services/videoPlayer/nativeVideoPlayer';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { unlockOrientation, lockPortrait } from '@services/orientation';
@@ -250,7 +251,7 @@ export function MediaViewerScreen({ navigation, route }: Props): React.JSX.Eleme
   }, [currentPagerIndex, imageSiblingIds]);
 
   // Video player ref
-  const videoPlayerRef = useRef<any>(null);
+  const videoPlayerRef = useRef<NonNullable<VideoPlayerRef["current"]>>(null);
   const [resumePosition, setResumePosition] = useState<number | null>(null);
   const [showResumePrompt, setShowResumePrompt] = useState(false);
   const lastSavedPositionRef = useRef(0);
@@ -356,7 +357,7 @@ export function MediaViewerScreen({ navigation, route }: Props): React.JSX.Eleme
       cancelled = true;
       if (tempFilePath) deleteFile(tempFilePath);
     };
-  }, [mediaId]);
+  }, [mediaId, t]);
 
   // Cleanup temp on unmount
   useEffect(() => {
@@ -595,7 +596,7 @@ export function MediaViewerScreen({ navigation, route }: Props): React.JSX.Eleme
     queryClient.invalidateQueries({ queryKey: ['albums'] });
     setShowMoveToAlbum(false);
     Alert.alert(t('album_view.moved_title'), t('album_view.moved_video_body'));
-  }, [item, queryClient]);
+  }, [item, queryClient, t]);
 
   const handleDelete = useCallback(() => {
     setShowMenu(false);
@@ -624,7 +625,7 @@ export function MediaViewerScreen({ navigation, route }: Props): React.JSX.Eleme
         },
       ],
     );
-  }, [item, queryClient, navigation]);
+  }, [item, queryClient, navigation, t]);
 
   // ── Loading state — hero transition plays during decryption ──
   if (isLoading) {

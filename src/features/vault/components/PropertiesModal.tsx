@@ -7,8 +7,7 @@
 
 import React, { useMemo, useRef, useEffect } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import type BottomSheetType from '@gorhom/bottom-sheet';
-import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
+import { BottomSheetScrollView, type default as BottomSheetType } from '@gorhom/bottom-sheet';
 import type { MediaItem } from '@services/storage/database';
 import { useTranslation } from 'react-i18next';
 import { useThemeColors, type ColorTokens, typography, spacing } from '@shared/theme';

@@ -24,6 +24,11 @@ module.exports = {
 
     // React
     'react/react-in-jsx-scope': 'off',
+    // Upstream default is "warn". The remaining cases are deliberate
+    // mount-only effects / animation shared values; blindly adding the deps
+    // would change runtime behaviour, so review them one by one, not in a
+    // release gate. Keep visible, don't block the build.
+    'react-hooks/exhaustive-deps': 'warn',
   },
   ignorePatterns: [
     'node_modules/',
@@ -31,5 +36,9 @@ module.exports = {
     'babel.config.js',
     'metro.config.js',
     'jest.config.js',
+    // Plain JS files outside tsconfig "include" — the TS parser can't type-check them.
+    '.eslintrc.js',
+    'index.js',
+    'scripts/',
   ],
 };

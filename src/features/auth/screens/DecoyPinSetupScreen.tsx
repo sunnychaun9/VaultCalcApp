@@ -170,7 +170,7 @@ export function DecoyPinSetupScreen(): React.JSX.Element {
         setIsProcessing(false);
       }
     }
-  }, [phase, currentInput, decoyPin, verifiedPrimaryPin, isProcessing, navigation, onActivity, setDecoyVaultConfigured]);
+  }, [phase, currentInput, decoyPin, verifiedPrimaryPin, isProcessing, navigation, onActivity, setDecoyVaultConfigured, t]);
 
   /**
    * Handle removing the existing decoy PIN
@@ -193,7 +193,7 @@ export function DecoyPinSetupScreen(): React.JSX.Element {
         },
       ]
     );
-  }, [onActivity, navigation, setDecoyVaultConfigured]);
+  }, [onActivity, navigation, setDecoyVaultConfigured, t]);
 
   /**
    * Handle back button

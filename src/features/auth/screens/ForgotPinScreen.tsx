@@ -124,7 +124,7 @@ export function ForgotPinScreen(): React.JSX.Element {
     } finally {
       setIsProcessing(false);
     }
-  }, [isProcessing, answer, attemptsLeft, triggerShake, resetAll]);
+  }, [isProcessing, answer, attemptsLeft, triggerShake, resetAll, t]);
 
   const handleContinue = useCallback(async () => {
     if (isProcessing) return;
@@ -171,7 +171,7 @@ export function ForgotPinScreen(): React.JSX.Element {
         setIsProcessing(false);
       }
     }
-  }, [phase, currentPin, newPin, confirmPin, isProcessing, navigation, triggerShake, resetAll, handleVerifyAnswer]);
+  }, [phase, currentPin, newPin, confirmPin, isProcessing, navigation, triggerShake, resetAll, handleVerifyAnswer, t]);
 
   const handleBack = useCallback(() => {
     if (phase === 'confirmpin') {

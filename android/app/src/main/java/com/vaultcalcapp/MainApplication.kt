@@ -24,7 +24,6 @@ import com.vaultcalcapp.modules.stealth.StealthPackage
 import com.vaultcalcapp.modules.notificationprivacy.NotificationPrivacyPackage
 import com.vaultcalcapp.modules.videoplayer.VideoPlayerPackage
 import com.vaultcalcapp.modules.orientation.OrientationPackage
-import com.vaultcalcapp.modules.uninstallprotect.UninstallProtectPackage
 import com.vaultcalcapp.modules.zoomimage.ZoomableImagePackage
 import com.vaultcalcapp.modules.fakecrash.FakeCrashPackage
 import com.vaultcalcapp.modules.review.InAppReviewPackage
@@ -59,7 +58,6 @@ class MainApplication : Application(), ReactApplication {
           add(NotificationPrivacyPackage())
           add(VideoPlayerPackage())
           add(OrientationPackage())
-          add(UninstallProtectPackage())
           add(ZoomableImagePackage())
           add(FakeCrashPackage())
           add(InAppReviewPackage())

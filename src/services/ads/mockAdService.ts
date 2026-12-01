@@ -6,6 +6,7 @@
  *
  * @see FEATURE_INDEX.md ADS-001
  */
+/* eslint-disable no-console -- dev-only mock, never bundled into release ad path */
 
 import type { AdResult, InterstitialTrigger, RewardedAdResult } from './types';
 

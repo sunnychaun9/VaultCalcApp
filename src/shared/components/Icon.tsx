@@ -67,8 +67,8 @@ import {
   MapPin,
   Scan,
   Globe,
+  type LucideProps,
 } from 'lucide-react-native';
-import type { LucideProps } from 'lucide-react-native';
 
 /**
  * Icon name map — every emoji in the app maps to a Lucide icon here.

@@ -17,10 +17,10 @@ import {
   Image,
   StyleSheet,
   ActivityIndicator,
+  NativeModules,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
-import { NativeModules } from 'react-native';
 import { useActivityTracker } from '@features/auth';
 import { useThemeColors, type ColorTokens, typography, spacing } from '@shared/theme';
 import { PremiumSwitch } from '@shared/components/PremiumSwitch';
@@ -83,7 +83,7 @@ export function AppLockScreen(): React.JSX.Element {
       setIsEnabled(enabled as boolean);
       setIsServiceEnabled(serviceEnabled as boolean);
       setAppMethods((methods ?? {}) as Record<string, string>);
-    } catch (e) {
+    } catch {
       alert(t('common.error'), t('common.error_generic'));
     } finally {
       setIsLoading(false);
@@ -121,7 +121,7 @@ export function AppLockScreen(): React.JSX.Element {
 
     await AppLockModule.setEnabled(value);
     setIsEnabled(value);
-  }, [onActivity, isServiceEnabled]);
+  }, [onActivity, isServiceEnabled, t]);
 
   const handleToggleLock = useCallback(async (packageName: string, lock: boolean) => {
     onActivity();
@@ -163,7 +163,7 @@ export function AppLockScreen(): React.JSX.Element {
         { text: t('common.cancel'), style: 'cancel' },
       ],
     );
-  }, [onActivity, appMethods]);
+  }, [onActivity, appMethods, t]);
 
   const filteredApps = useMemo(() => {
     if (!searchQuery.trim()) return apps;
@@ -209,7 +209,7 @@ export function AppLockScreen(): React.JSX.Element {
         />
       </View>
     );
-  }, [lockedApps, appMethods, isEnabled, styles, themeColors, handleToggleLock, handleToggleMethod]);
+  }, [lockedApps, appMethods, isEnabled, styles, themeColors, handleToggleLock, handleToggleMethod, t]);
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>

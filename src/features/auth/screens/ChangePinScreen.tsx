@@ -158,7 +158,7 @@ export function ChangePinScreen(): React.JSX.Element {
         setIsProcessing(false);
       }
     }
-  }, [phase, currentInput, newPin, verifiedOldPin, isProcessing, navigation, onActivity, triggerShake, resetAll]);
+  }, [phase, currentInput, newPin, verifiedOldPin, isProcessing, navigation, onActivity, triggerShake, resetAll, t]);
 
   const handleBack = useCallback(() => {
     onActivity();

@@ -29,7 +29,6 @@ export function MediaList({
   onItemLongPress,
 }: MediaListProps): React.JSX.Element {
   const showSkeleton = useDelayedLoading(isLoading && items.length === 0);
-  if (showSkeleton) return <ListSkeleton />;
   const renderItem = useCallback(({ item, index }: { item: MediaItem; index: number }) => (
     <MediaListItem
       item={item}
@@ -40,6 +39,9 @@ export function MediaList({
   ), [onItemPress, onItemLongPress]);
 
   const keyExtractor = useCallback((item: MediaItem) => item.id, []);
+
+  // Early return must come AFTER all hooks (react-hooks/rules-of-hooks).
+  if (showSkeleton) return <ListSkeleton />;
 
   return (
     <View style={styles.container}>

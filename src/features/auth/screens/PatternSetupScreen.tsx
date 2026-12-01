@@ -16,7 +16,7 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { VaultStackParamList } from '@typedefs/navigation';
 import { PatternView, type PatternState } from '../components/PatternView';
-import { setupPattern, validatePattern, MIN_PATTERN_LENGTH } from '../services/patternManager';
+import { setupPattern, validatePattern } from '../services/patternManager';
 import { useSettingsStore } from '@store/settingsStore';
 import { useActivityTracker } from '../hooks';
 import { useShakeAnimation, useSuccessAnimation } from '../hooks/useLockAnimations';
@@ -116,7 +116,7 @@ export function PatternSetupScreen(): React.JSX.Element {
         }
       }
     },
-    [phase, savedPattern, isProcessing, onActivity, navigation, setUnlockMethod, triggerShake, triggerSuccess]
+    [phase, savedPattern, isProcessing, onActivity, navigation, setUnlockMethod, triggerShake, triggerSuccess, t]
   );
 
   const handleBack = useCallback(() => {

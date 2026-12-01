@@ -845,7 +845,7 @@
 
   "privacy_policy": {
     "title": "Privacy Policy",
-    "effective_date": "Effective date: April 2, 2026",
+    "effective_date": "Effective date: November 30, 2026",
     "section_overview": "Overview",
     "section_device_data": "Data That Stays on Your Device",
     "section_camera": "Camera Access",
@@ -854,6 +854,7 @@
     "section_google_drive": "Google Drive Backup (Optional)",
     "section_advertising": "Advertising",
     "section_purchases": "In-App Purchases",
+    "section_diagnostics": "Crash Reports & Usage Statistics",
     "section_not_collected": "Data We Do NOT Collect",
     "section_third_party": "Third-Party Services",
     "section_sharing": "Data Sharing",

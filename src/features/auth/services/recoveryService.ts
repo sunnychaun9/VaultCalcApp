@@ -13,8 +13,7 @@
  * @see AUTH-RECOVERY
  */
 
-import { hashPin, verifyPin } from '@services/crypto';
-import { encryptString, decryptString, initializeCrypto } from '@services/crypto';
+import { hashPin, verifyPin, encryptString, decryptString, initializeCrypto } from '@services/crypto';
 import { mmkvStorage } from '@services/storage/mmkv';
 import { clearPinCredentials, storePinCredentials, type PinCredentials } from './pinStorage';
 

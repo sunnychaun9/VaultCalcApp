@@ -30,7 +30,6 @@ export function NoteList({
   onNoteLongPress,
 }: NoteListProps): React.JSX.Element {
   const showSkeleton = useDelayedLoading(isLoading && noteItems.length === 0);
-  if (showSkeleton) return <ListSkeleton count={6} />;
   const selectedIds = useVaultStore(s => s.selectedIds);
   const themeColors = useThemeColors();
   const styles = useMemo(() => createStyles(themeColors), [themeColors]);
@@ -55,6 +54,11 @@ export function NoteList({
   ), [selectedIds, onNotePress, onNoteLongPress]);
 
   const keyExtractor = useCallback((item: Note) => item.id, []);
+
+  // Early return must come AFTER all hooks (react-hooks/rules-of-hooks),
+  // otherwise React throws "Rendered more hooks than during the previous render"
+  // the moment the skeleton flips to content.
+  if (showSkeleton) return <ListSkeleton count={6} />;
 
   return (
     <View style={styles.container}>

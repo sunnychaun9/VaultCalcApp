@@ -125,7 +125,7 @@ export function AlbumViewScreen(): React.JSX.Element {
         },
       ],
     );
-  }, [onActivity, selectedIds, album, albumId, queryClient, isDecoyMode, clearSelection]);
+  }, [onActivity, selectedIds, album, albumId, queryClient, isDecoyMode, clearSelection, t]);
 
   /** Permanently delete selected items from vault */
   const handlePermanentDelete = useCallback(() => {
@@ -178,7 +178,7 @@ export function AlbumViewScreen(): React.JSX.Element {
         },
       ],
     );
-  }, [onActivity, mediaItems, selectedIds, album, albumId, queryClient, isDecoyMode, clearSelection]);
+  }, [onActivity, mediaItems, selectedIds, album, albumId, queryClient, isDecoyMode, clearSelection, t]);
 
   /** Share selected items */
   const handleShare = useCallback(async () => {
@@ -200,7 +200,7 @@ export function AlbumViewScreen(): React.JSX.Element {
     } finally {
       setIsSharing(false);
     }
-  }, [onActivity, mediaItems, selectedIds, clearSelection]);
+  }, [onActivity, mediaItems, selectedIds, clearSelection, t]);
 
   const handleOverflowMore = useCallback(() => {
     onActivity();
@@ -233,7 +233,7 @@ export function AlbumViewScreen(): React.JSX.Element {
     } finally {
       setIsMoving(false);
     }
-  }, [selectedIds, albumId, queryClient, isDecoyMode, clearSelection]);
+  }, [selectedIds, albumId, queryClient, isDecoyMode, clearSelection, t]);
 
   /** Unhide (export to gallery) */
   const handleUnhide = useCallback(() => {
@@ -269,7 +269,7 @@ export function AlbumViewScreen(): React.JSX.Element {
         },
       ],
     );
-  }, [onActivity, mediaItems, selectedIds, setSuppressAutoLock, clearSelection]);
+  }, [onActivity, mediaItems, selectedIds, setSuppressAutoLock, clearSelection, t]);
 
   /** Rename single item */
   const handleRenamePress = useCallback(() => {

@@ -84,8 +84,6 @@ export type VaultStackParamList = {
   PatternSetup: undefined;
   /** Change pattern screen (AUTH-009) */
   ChangePattern: undefined;
-  /** Uninstall Protection settings */
-  UninstallProtection: undefined;
   /** Privacy Policy screen */
   PrivacyPolicy: undefined;
   /** Language selector (LOCALE-001) */

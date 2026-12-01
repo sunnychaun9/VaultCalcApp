@@ -265,7 +265,7 @@ export function IntruderLogsScreen(): React.JSX.Element {
         },
       ],
     );
-  }, [onActivity, logs]);
+  }, [onActivity, logs, t]);
 
   const handleCardPress = useCallback((log: IntruderLog) => {
     onActivity();
@@ -298,7 +298,7 @@ export function IntruderLogsScreen(): React.JSX.Element {
         {t('intruder_logs.empty_body')}
       </Text>
     </Animated.View>
-  ), [styles, themeColors]);
+  ), [styles, themeColors, t]);
 
   const renderListHeader = useCallback(() => {
     if (logs.length === 0) return null;

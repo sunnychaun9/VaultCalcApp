@@ -6,10 +6,9 @@
  */
 
 import { useMemo } from 'react';
-import { useThemeColors, colors } from './index';
+import { useThemeColors, colors, type ColorTokens } from './index';
 import { useSettingsStore } from '@store/settingsStore';
 import { calcThemes, type CalcThemeColors } from './calcThemes';
-import type { ColorTokens } from './index';
 
 /**
  * Returns the full ColorTokens with calculator theme overrides merged in.

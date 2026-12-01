@@ -89,7 +89,7 @@ export function VaultHomeScreen(): React.JSX.Element {
   /** Tab configuration — rebuilt when language changes */
   const TABS = useMemo(() => TAB_KEYS.map(key => ({
     key,
-    label: t(`vault.tab_${key === 'documents' ? 'documents' : key}` as any),
+    label: t(`vault.tab_${key}`),
   })), [t]);
 
   const tabScrollRef = useRef<RNScrollView>(null);
@@ -164,7 +164,7 @@ export function VaultHomeScreen(): React.JSX.Element {
       } catch { /* non-critical */ }
     }, 2000);
     return () => clearTimeout(timer);
-  }, [premiumStatus, navigation]);
+  }, [premiumStatus, navigation, t]);
 
   // Smart trigger: 3-day active user → engagement offer
   const engagementNudgeShown = useRef(false);
@@ -199,7 +199,7 @@ export function VaultHomeScreen(): React.JSX.Element {
       ]);
     }, 5000);
     return () => clearTimeout(timer);
-  }, [premiumStatus, navigation]);
+  }, [premiumStatus, navigation, t]);
 
   // Win-back offer: show 50% off after 30+ days of lapsed premium
   const winBackShown = useRef(false);
@@ -226,7 +226,7 @@ export function VaultHomeScreen(): React.JSX.Element {
       );
     }, 3000);
     return () => clearTimeout(timer);
-  }, [premiumStatus, navigation]);
+  }, [premiumStatus, navigation, t]);
 
   // Track user activity to prevent auto-lock (AUTH-008)
   const { onActivity } = useActivityTracker();
@@ -304,14 +304,6 @@ export function VaultHomeScreen(): React.JSX.Element {
   }, [onActivity, navigation]);
 
   /**
-   * Handle subscription/upgrade press (PREMIUM-004)
-   */
-  const handleSubscription = useCallback(() => {
-    onActivity();
-    navigation.navigate('Subscription');
-  }, [onActivity, navigation]);
-
-  /**
    * Handle create album modal open
    */
   const handleCreateAlbum = useCallback(() => {
@@ -343,7 +335,7 @@ export function VaultHomeScreen(): React.JSX.Element {
     } else {
       setShowCreateAlbum(false);
     }
-  }, [isDecoyMode, queryClient, clearSelection]);
+  }, [isDecoyMode, queryClient, clearSelection, t]);
 
   /**
    * Handle album press — navigate to AlbumView
@@ -393,7 +385,7 @@ export function VaultHomeScreen(): React.JSX.Element {
       },
       { text: t('common.cancel'), style: 'cancel' },
     ]);
-  }, [onActivity, queryClient, isDecoyMode]);
+  }, [onActivity, queryClient, isDecoyMode, t]);
 
   /**
    * Handle confirm rename album (ALBUM-005)
@@ -502,7 +494,7 @@ export function VaultHomeScreen(): React.JSX.Element {
     } finally {
       setIsSharing(false);
     }
-  }, [onActivity, activeTab, notesData, items, selectedIds, clearSelection]);
+  }, [onActivity, activeTab, notesData, items, selectedIds, clearSelection, t]);
 
   /**
    * Handle batch favorite toggle of selected items (ENH-002).
@@ -563,7 +555,7 @@ export function VaultHomeScreen(): React.JSX.Element {
     } finally {
       setIsAddingToAlbum(false);
     }
-  }, [selectedIds, queryClient, isDecoyMode, clearSelection]);
+  }, [selectedIds, queryClient, isDecoyMode, clearSelection, t]);
 
   /**
    * Handle create new album from add-to-album modal (ALBUM-003)
@@ -621,7 +613,7 @@ export function VaultHomeScreen(): React.JSX.Element {
         },
       ],
     );
-  }, [onActivity, items, selectedIds, setSuppressAutoLock, clearSelection]);
+  }, [onActivity, items, selectedIds, setSuppressAutoLock, clearSelection, t]);
 
   /**
    * Handle rename of a single selected media item
@@ -673,7 +665,7 @@ export function VaultHomeScreen(): React.JSX.Element {
       }
       alert(t('common.error'), t('common.error_generic'));
     }
-  }, [selectedIds, activeTab, queryClient, isDecoyMode, clearSelection]);
+  }, [selectedIds, activeTab, queryClient, isDecoyMode, clearSelection, t]);
 
   /**
    * Handle properties view for a single selected media item
@@ -824,7 +816,7 @@ export function VaultHomeScreen(): React.JSX.Element {
       setIsImporting(false);
       setImportProgress(null);
     }
-  }, [onActivity, activeTab, queryClient, deleteOriginalsAfterImport, isDecoyMode, setSuppressAutoLock, handleCreateAlbum, handleCreateNote, handleSubscription, navigation]);
+  }, [onActivity, activeTab, queryClient, deleteOriginalsAfterImport, isDecoyMode, setSuppressAutoLock, handleCreateAlbum, handleCreateNote, navigation, t]);
 
   /**
    * Handle tab press
@@ -837,7 +829,7 @@ export function VaultHomeScreen(): React.JSX.Element {
     setShowSearch(false);
     const idx = TABS.findIndex(t => t.key === tab);
     pagerRef.current?.setPage(idx);
-  }, [onActivity]);
+  }, [onActivity, TABS]);
 
   // Auto-scroll tab bar to keep active tab visible
   useEffect(() => {
@@ -845,7 +837,7 @@ export function VaultHomeScreen(): React.JSX.Element {
     // Approximate: each tab ~70px wide, scroll to center it
     const scrollX = Math.max(0, idx * 70 - 100);
     tabScrollRef.current?.scrollTo({ x: scrollX, animated: true });
-  }, [activeTab]);
+  }, [activeTab, TABS]);
 
   // Handle pager swipe — sync activeTab with the native pager position
   const handlePageSelected = useCallback((e: { nativeEvent: { position: number } }) => {
@@ -858,7 +850,7 @@ export function VaultHomeScreen(): React.JSX.Element {
       setSearchQuery('');
       setShowSearch(false);
     }
-  }, [activeTab, onActivity]);
+  }, [activeTab, onActivity, TABS]);
 
   /**
    * Handle grid item press
@@ -960,7 +952,7 @@ export function VaultHomeScreen(): React.JSX.Element {
         },
       ],
     );
-  }, [onActivity, activeTab, notesData, items, selectedIds, queryClient, clearSelection, isDecoyMode]);
+  }, [onActivity, activeTab, notesData, items, selectedIds, queryClient, clearSelection, isDecoyMode, t]);
 
   /**
    * Handle select all / deselect all toggle (FILE-007)

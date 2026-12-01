@@ -7,7 +7,11 @@
     "ios": "react-native run-ios",
     "lint": "eslint .",
     "start": "react-native start",
-    "test": "jest"
+    "test": "jest",
+    "typecheck": "tsc --noEmit",
+    "release:preflight": "node scripts/release-preflight.js",
+    "release:check": "npm run lint && npm run typecheck && npm run release:preflight",
+    "release:bundle": "npm run release:check && cd android && gradlew.bat bundleRelease"
   },
   "dependencies": {
     "@gorhom/bottom-sheet": "^5.2.8",

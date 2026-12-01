@@ -1,0 +1,9 @@
+# Sentry CLI config — copy to android/sentry.properties and fill in the auth token.
+# Used only by release builds to upload ProGuard/R8 mapping files so crash stack traces are readable.
+# Create a token at: Sentry > Settings > Auth Tokens (needs "project:releases" + "org:read" scopes).
+# android/sentry.properties is gitignored. NEVER commit the real file.
+
+defaults.url=https://de.sentry.io/
+defaults.org=YOUR_SENTRY_ORG_SLUG
+defaults.project=YOUR_SENTRY_PROJECT_SLUG
+auth.token=sntrys_CHANGE_ME

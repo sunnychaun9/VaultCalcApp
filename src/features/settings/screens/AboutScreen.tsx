@@ -78,7 +78,7 @@ export function AboutScreen(): React.JSX.Element {
     } catch {
       // Share cancelled or failed — silent
     }
-  }, [onActivity, appShareCount]);
+  }, [onActivity, appShareCount, t]);
 
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>

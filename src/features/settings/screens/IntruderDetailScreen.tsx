@@ -23,8 +23,7 @@ import {
   Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation, useRoute } from '@react-navigation/native';
-import type { RouteProp } from '@react-navigation/native';
+import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { VaultStackParamList } from '@typedefs/navigation';
 import { useActivityTracker } from '@features/auth';
 import { intruderLogs, type IntruderLog, type RiskLevel } from '@services/storage';

@@ -8,8 +8,7 @@
  * @see AUTH-009 Pattern Lock
  */
 
-import { hashPin, verifyPin, initializeCrypto } from '@services/crypto';
-import { encryptString, decryptString } from '@services/crypto';
+import { hashPin, verifyPin, initializeCrypto, encryptString, decryptString } from '@services/crypto';
 import { mmkvStorage } from '@services/storage/mmkv';
 import { NativeModules } from 'react-native';
 

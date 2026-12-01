@@ -17,8 +17,7 @@ import { useThemeColors, type ColorTokens, typography, spacing, layout } from '@
 import { IconButton } from '@shared/components/Icon';
 import { useTranslation } from '@shared/i18n';
 
-// TODO: Replace with your actual hosted privacy policy URL before release
-const PRIVACY_POLICY_URL = 'https://vaultcalcapp.com/privacy-policy';
+const PRIVACY_POLICY_URL = 'https://sunnychaun9.github.io/vaultcalc-privacy/';
 
 interface PolicySection {
   titleKey: string;
@@ -67,14 +66,19 @@ const POLICY_SECTIONS: PolicySection[] = [
       'Premium subscriptions are processed by Google Play Billing. We do not collect or store payment information. Purchase status is verified through the Play Billing API.',
   },
   {
+    titleKey: 'privacy_policy.section_diagnostics',
+    content:
+      'To keep the app stable we use two diagnostic services. Sentry receives anonymous crash reports (device model, Android version, app version, and a technical stack trace) so we can fix bugs. Firebase Analytics receives anonymous usage events (for example "file imported" or "vault unlocked") so we can understand which features are used. Neither service receives your vault contents, file names, PIN, pattern, location, photos, or your name or email. Advertising ID collection for analytics is disabled.',
+  },
+  {
     titleKey: 'privacy_policy.section_not_collected',
     content:
-      'We do not collect, transmit, or sell:\n\n• Your vault contents (photos, videos, documents, notes)\n• Your PIN, pattern, or biometric data\n• Your contacts, call logs, or messages\n• Browsing history or app usage analytics\n• Any personally identifiable information beyond what is described above',
+      'We do not collect, transmit, or sell:\n\n• Your vault contents (photos, videos, documents, notes)\n• Your PIN, pattern, or biometric data\n• Your contacts, call logs, or messages\n• Your browsing history\n• Any personally identifiable information beyond what is described above',
   },
   {
     titleKey: 'privacy_policy.section_third_party',
     content:
-      'The app integrates the following third-party services, each governed by their own privacy policies:\n\n• Google AdMob — ad serving (free tier only)\n• Google Play Billing — subscription management\n• Google Drive API — optional cloud backup\n• Google Sign-In — optional account authentication',
+      'The app integrates the following third-party services, each governed by their own privacy policies:\n\n• Google AdMob — ad serving (free tier only)\n• Google Play Billing — subscription management\n• Google Drive API — optional cloud backup\n• Google Sign-In — optional account authentication\n• Firebase Analytics — anonymous usage statistics\n• Sentry — anonymous crash reporting',
   },
   {
     titleKey: 'privacy_policy.section_sharing',

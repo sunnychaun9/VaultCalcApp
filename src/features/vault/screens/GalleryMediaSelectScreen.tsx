@@ -177,7 +177,7 @@ export function GalleryMediaSelectScreen(): React.JSX.Element {
       setIsImporting(false);
       setImportProgress(null);
     }
-  }, [items, selectedIds, mediaType, isDecoyMode, deleteOriginalsAfterImport, queryClient, navigation]);
+  }, [items, selectedIds, mediaType, isDecoyMode, deleteOriginalsAfterImport, queryClient, navigation, t]);
 
   const handleLayout = useCallback((e: { nativeEvent: { layout: { width: number } } }) => {
     setContainerWidth(e.nativeEvent.layout.width);

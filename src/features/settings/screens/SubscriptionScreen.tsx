@@ -312,7 +312,7 @@ export function SubscriptionScreen(): React.JSX.Element {
     } else if (result.error) {
       alert(t('subscription.purchase_failed'), result.error);
     }
-  }, [onActivity, isPremium, isPurchasing, selectedPlan, products, setPremiumStatus, setPremiumPurchase, navigation]);
+  }, [onActivity, isPremium, isPurchasing, selectedPlan, products, setPremiumStatus, setPremiumPurchase, navigation, t]);
 
   const handleRestore = useCallback(async () => {
     onActivity();
@@ -335,7 +335,7 @@ export function SubscriptionScreen(): React.JSX.Element {
     } else {
       alert(t('subscription.restore_failed_title'), t('subscription.restore_failed_body'));
     }
-  }, [onActivity, isRestoring, setPremiumStatus, setPremiumPurchase]);
+  }, [onActivity, isRestoring, setPremiumStatus, setPremiumPurchase, t]);
 
   const ctaLabel = selectedPlan === 'remove_ads'
     ? t('subscription.cta_remove_ads', { price: removeAdsPrice })

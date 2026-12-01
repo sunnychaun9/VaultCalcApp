@@ -21,7 +21,6 @@ import {
   setupPattern,
   validatePattern,
   clearPatternCredentials,
-  MIN_PATTERN_LENGTH,
 } from '../services/patternManager';
 import { useActivityTracker } from '../hooks';
 import { useShakeAnimation, useSuccessAnimation } from '../hooks/useLockAnimations';
@@ -137,7 +136,7 @@ export function ChangePatternScreen(): React.JSX.Element {
         }
       }
     },
-    [phase, newPattern, isProcessing, onActivity, navigation, triggerShake, triggerSuccess]
+    [phase, newPattern, isProcessing, onActivity, navigation, triggerShake, triggerSuccess, t]
   );
 
   const handleBack = useCallback(() => {

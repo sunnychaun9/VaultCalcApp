@@ -151,19 +151,6 @@
           android:taskAffinity=""
           android:launchMode="singleTop" />
 
-      <!-- Device Admin receiver for uninstall protection -->
-      <receiver
-          android:name=".modules.uninstallprotect.VaultDeviceAdminReceiver"
-          android:permission="android.permission.BIND_DEVICE_ADMIN"
-          android:exported="true">
-          <intent-filter>
-              <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
-          </intent-filter>
-          <meta-data
-              android:name="android.app.device_admin"
-              android:resource="@xml/device_admin_policies" />
-      </receiver>
-
       <!-- Secret dialer code receiver — dial *#*#9876#*#* to launch
            VaultCalc when the icon is hidden in stealth mode. -->
       <receiver

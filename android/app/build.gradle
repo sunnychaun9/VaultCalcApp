@@ -119,7 +119,7 @@ android {
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
             // Block screenshots in production builds
             // To test with screenshots: temporarily change to "false", rebuild, then revert
-            buildConfigField "boolean", "ENABLE_FLAG_SECURE", "false"
+            buildConfigField "boolean", "ENABLE_FLAG_SECURE", "true"
         }
     }
 }

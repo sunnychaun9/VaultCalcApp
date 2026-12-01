@@ -231,7 +231,7 @@ export function NoteEditorScreen({ navigation, route }: Props): React.JSX.Elemen
         },
       ],
     );
-  }, [onActivity, title, noteId, queryClient, navigation]);
+  }, [onActivity, title, noteId, queryClient, navigation, t]);
 
   /**
    * Handle share note (ENH-001)

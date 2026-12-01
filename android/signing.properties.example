@@ -1,0 +1,15 @@
+# Release signing config — copy this file to android/signing.properties and fill it in.
+# android/signing.properties is gitignored. NEVER commit the real file or the keystore.
+#
+# Generate the keystore once (run from the android/ folder):
+#   keytool -genkeypair -v -storetype PKCS12 -keystore vaultcalc-upload.keystore \
+#     -alias vaultcalc-upload -keyalg RSA -keysize 2048 -validity 10000
+#
+# Back the .keystore file AND these passwords up somewhere safe (password manager + offline copy).
+# If you lose them you can never update the app on Google Play.
+
+# Path is relative to android/app/
+storeFile=../vaultcalc-upload.keystore
+storePassword=CHANGE_ME
+keyAlias=vaultcalc-upload
+keyPassword=CHANGE_ME
