@@ -21,3 +21,14 @@ buildscript {
 }
 
 apply plugin: "com.facebook.react.rootproject"
+
+// Force every Android library module (expo-sqlite, etc.) onto the NDK that is
+// actually installed. Without this, modules that don't set ndkVersion fall back
+// to AGP's default (27.0.x) and Gradle tries to download it mid-build.
+subprojects { sub ->
+    sub.plugins.withId("com.android.library") {
+        sub.android {
+            ndkVersion rootProject.ext.ndkVersion
+        }
+    }
+}
